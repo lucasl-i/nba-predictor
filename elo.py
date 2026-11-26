@@ -49,5 +49,5 @@ for index, row in games.iterrows():
     ratings[row["team_name"]] = home_updated[0]
     ratings[row["opponent_team_name"]] = home_updated[1]
 
-print("Avant", CUTOFF, ":", total_before_cutoff, "matchs,", correct_before_cutoff / total_before_cutoff)
-print("Après", CUTOFF, ":", total_after_cutoff, "matchs,", correct_after_cutoff / total_after_cutoff)
+print("Before", CUTOFF, ":", total_before_cutoff, "matchs,", correct_before_cutoff / total_before_cutoff)
+print("After", CUTOFF, ":", total_after_cutoff, "matchs,", correct_after_cutoff / total_after_cutoff)
