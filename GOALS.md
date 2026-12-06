@@ -29,6 +29,7 @@ All results below are measured on the 2024-25 regular season (1,231 games), whic
 | Logistic regression + Elo difference | 66.8% | Added elo_diff to 6 rolling features |
 | Ridge regression (margin, MAE) | misses true margin by 11.0 | Baseline (average margin) misses true margin by 12.6; same 7 features |
 | Using only elo_diff as feature | 66.1% | -0.7% compared to using the 7 features |
+| Using only 1 season rather than 3 | 67.3% | +0.5% compared to using 3 seasons, about the same result |
 
 Rule of thumb: on 1,231 games, differences under about 1.5 points can be random noise. Do not over-read small gaps.
 
