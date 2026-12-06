@@ -14,7 +14,7 @@ All results below are measured on the 2024-25 regular season (1,231 games), whic
 - [x] 6. Rolling features (`build_features.py`): 6 features, shifted to avoid leakage
 - [x] 7. Logistic regression (`train_model.py`) with a time-based split
 - [x] 8. Add Elo as a feature (`elo_diff`, using pre-game ratings only)
-- [ ] 9. Margin model: Ridge regression for point margin (report MAE)
+- [x] 9. Margin model: Ridge regression for point margin (report MAE)
 - [ ] 10. Compare and tune: feature sets, training on 1 vs 3 seasons, log loss
 - [ ] 11. Streamlit app: pick two teams, see win probability and expected margin
 - [ ] 12. README and resume: fill in measured numbers, explain the method
@@ -27,7 +27,7 @@ All results below are measured on the 2024-25 regular season (1,231 games), whic
 | Elo with home bonus (+50) | 66.0% | K = 20, ratings built on all earlier games |
 | Logistic regression, 6 rolling features | 64.6% | Scaled, trained on 2021-22 to 2023-24 |
 | Logistic regression + Elo difference | 66.8% | Added elo_diff to 6 rolling features |
-| Ridge regression (margin, MAE) | ? | Step 9 |
+| Ridge regression (margin, MAE) | misses true margin by 11.0 | Baseline (average margin) misses true margin by 12.6; same 7 features |
 
 Rule of thumb: on 1,231 games, differences under about 1.5 points can be random noise. Do not over-read small gaps.
 
