@@ -15,7 +15,7 @@ All results below are measured on the 2024-25 regular season (1,231 games), whic
 - [x] 7. Logistic regression (`train_model.py`) with a time-based split
 - [x] 8. Add Elo as a feature (`elo_diff`, using pre-game ratings only)
 - [x] 9. Margin model: Ridge regression for point margin (report MAE)
-- [ ] 10. Compare and tune: feature sets, training on 1 vs 3 seasons, log loss
+- [x] 10. Compare and tune: feature sets, training on 1 vs 3 seasons, log loss
 - [ ] 11. Streamlit app: pick two teams, see win probability and expected margin
 - [ ] 12. README and resume: fill in measured numbers, explain the method
 
@@ -28,6 +28,7 @@ All results below are measured on the 2024-25 regular season (1,231 games), whic
 | Logistic regression, 6 rolling features | 64.6% | Scaled, trained on 2021-22 to 2023-24 |
 | Logistic regression + Elo difference | 66.8% | Added elo_diff to 6 rolling features |
 | Ridge regression (margin, MAE) | misses true margin by 11.0 | Baseline (average margin) misses true margin by 12.6; same 7 features |
+| Using only elo_diff as feature | 66.1% | -0.7% compared to using the 7 features |
 
 Rule of thumb: on 1,231 games, differences under about 1.5 points can be random noise. Do not over-read small gaps.
 
@@ -51,6 +52,7 @@ To consider adding: Elo difference, rest days, back-to-back flag, rolling FG%, 3
 - Does training on one season perform as well as training on three?
 - Which K and home-bonus values are reasonable, and how sensitive is accuracy to them?
 - Why is the Cup final in the data (4,922 games instead of 4,920)? Decision: keep it.
+- Why does using 1 (elo_diff) vs 7 features only equate to a 0.7% accuracy difference?
 
 ## Resume bullets (targets, do not send until each part is built and measured)
 

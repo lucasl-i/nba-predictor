@@ -47,4 +47,4 @@ baseline_predictions = [avg_margin] * len(y_test_margin)
 print("Baseline MAE:", mean_absolute_error(y_test_margin, baseline_predictions)) #misses true margin by 12.6
 print("Ridge MAE:", mean_absolute_error(y_test_margin, margin_predictions))             #misses true margin by 11.0
 
-print("Ridge as winner predictor:", accuracy_score(y_test_win, margin_predictions > 0))
+print("Ridge as winner predictor:", accuracy_score(y_test_win, margin_predictions > 0)) #model has Ridge as winner 66.9% over logistic regression
