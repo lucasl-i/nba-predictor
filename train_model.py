@@ -1,6 +1,8 @@
 import pandas as pd
+from sklearn.linear_model import LogisticRegression
 from sklearn.linear_model import Ridge
 from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score
 from sklearn.metrics import mean_absolute_error
 
 CUTOFF = "2024-10-01"
@@ -17,21 +19,32 @@ feature_cols = ["home_avg_pts", "home_allowed_pts", "home_win_pct",
                 "away_avg_pts", "away_allowed_pts", "away_win_pct",
                 "elo_diff"]
 X_train = train[feature_cols]
-y_train = train["margin"]
+y_train_win = train["team_winner"]
+y_train_margin = train["margin"]
+
 X_test = test[feature_cols] 
-y_test = test["margin"]
+y_test_win = test["team_winner"]
+y_test_margin = test["margin"]
 
 scaler = StandardScaler()
 X_train = scaler.fit_transform(X_train) #learn average/spread from TRAIN only, then rescale it
 X_test = scaler.transform(X_test)       #reuse the TRAIN ruler; never remeasure on test (causes leak)
 
+#Train on past games, predict future games
+win_model = LogisticRegression()
+win_model.fit(X_train, y_train_win)       #learn one weight per feature from past games and their results
+win_predictions = win_model.predict(X_test)                     #predicting result only with features of test games
+print("Accuracy:", accuracy_score(y_test_win, win_predictions)) #compares prediction with actual test winners
+
 #measure how far off predictions are from real margins
-model = Ridge()
-model.fit(X_train, y_train)                             #learn one weight per feature from past games and their results
-predictions = model.predict(X_test)                     #predicting result only with features of test games
+margin_model = Ridge()
+margin_model.fit(X_train, y_train_margin) #learn one weight per feature from past games and their results
+margin_predictions = margin_model.predict(X_test)                     #predicting result only with features of test games
 
-avg_margin = y_train.mean()
-baseline_predictions = [avg_margin] * len(y_test)
+avg_margin = y_train_margin.mean()
+baseline_predictions = [avg_margin] * len(y_test_margin)
 
-print("Baseline MAE:", mean_absolute_error(y_test, baseline_predictions)) #misses true margin by 12.6
-print("Ridge MAE:", mean_absolute_error(y_test, predictions))             #misses true margin by 11.0
+print("Baseline MAE:", mean_absolute_error(y_test_margin, baseline_predictions)) #misses true margin by 12.6
+print("Ridge MAE:", mean_absolute_error(y_test_margin, margin_predictions))             #misses true margin by 11.0
+
+print("Ridge as winner predictor:", accuracy_score(y_test_win, margin_predictions > 0))
