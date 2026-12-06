@@ -1,6 +1,6 @@
 import pandas as pd
 
-games = pd.read_csv("data/games.csv")
+games = pd.read_csv("data/games_elo.csv")
 
 home_view = pd.DataFrame({
     "game_date": games["game_date"],

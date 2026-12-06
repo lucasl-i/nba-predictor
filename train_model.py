@@ -13,7 +13,8 @@ print(len(train), len(test))
 
 #features (X) and who won (y)
 feature_cols = ["home_avg_pts", "home_allowed_pts", "home_win_pct",
-                "away_avg_pts", "away_allowed_pts", "away_win_pct"]
+                "away_avg_pts", "away_allowed_pts", "away_win_pct",
+                "elo_diff"]
 X_train = train[feature_cols]
 y_train = train["team_winner"]
 X_test = test[feature_cols] 
