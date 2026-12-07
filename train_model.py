@@ -4,8 +4,9 @@ from sklearn.linear_model import Ridge
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import accuracy_score
 from sklearn.metrics import mean_absolute_error
+from sklearn.metrics import log_loss
 
-CUTOFF = "2024-10-01"
+CUTOFF = "2025-10-01"
 
 data = pd.read_csv("data/model_data.csv")                      
 data["margin"] = data["team_score"] - data["opponent_team_score"]
@@ -43,6 +44,13 @@ margin_predictions = margin_model.predict(X_test)                     #predictin
 
 avg_margin = y_train_margin.mean()
 baseline_predictions = [avg_margin] * len(y_test_margin)
+
+probabilities = win_model.predict_proba(X_test)[:, 1]   #home team win probability for each game
+print("Model log loss:", log_loss(y_test_win, probabilities)) #win prob scoring (if predict 90% and loses, punishes harder than if lose at 50% prediction)
+
+baseline_prob = y_train_win.mean()                       # about 0.55
+baseline_probs = [baseline_prob] * len(y_test_win)       # 0.55 repeated 1,231 times
+print("Baseline log loss:", log_loss(y_test_win, baseline_probs))
 
 print("Baseline MAE:", mean_absolute_error(y_test_margin, baseline_predictions)) #misses true margin by 12.6
 print("Ridge MAE:", mean_absolute_error(y_test_margin, margin_predictions))             #misses true margin by 11.0

@@ -19,19 +19,36 @@ All results below are measured on the 2024-25 regular season (1,231 games), whic
 - [ ] 11. Streamlit app: pick two teams, see win probability and expected margin
 - [ ] 12. README and resume: fill in measured numbers, explain the method
 
-## Results (2024-25 season, 1,231 games)
+## Final test: 2025-26 season (1,231 games)
 
-| Model | Accuracy | Notes |
+Trained on 2021-22 to 2024-25. Settings were fixed before this run (7 features, K = 20, home bonus 50).
+
+| Model | Result | Notes |
+|---|---|---|
+| Always pick home team | 55.5% | Baseline |
+| Elo with home bonus (+50) | 67.7% | K = 20, ratings built on all earlier games |
+| Logistic regression + Elo difference (7 features) | 68.5% | 6 rolling features + elo_diff, scaled |
+| Ridge regression, winner from the sign | 68.6% | Predicts margin, home win if margin > 0 |
+| Log loss (win probability) | 0.604 | Baseline (55% for every game): 0.687 |
+| Ridge regression (margin, MAE) | 11.38 points | Baseline (average margin): 13.10 points |
+
+Models are within about 1 point of each other, inside the noise of 1,231 games. All beat the baseline by about 12 points.
+
+## Validation season: 2024-25 (1,231 games)
+
+Trained on 2021-22 to 2023-24. Experiments were run here, so this season was used for tuning.
+
+| Model | Result | Notes |
 |---|---|---|
 | Always pick home team | 54.3% | Baseline |
-| Elo with home bonus (+50) | 66.0% | K = 20, ratings built on all earlier games |
-| Logistic regression, 6 rolling features | 64.6% | Scaled, trained on 2021-22 to 2023-24 |
-| Logistic regression + Elo difference | 66.8% | Added elo_diff to 6 rolling features |
-| Ridge regression (margin, MAE) | misses true margin by 11.0 | Baseline (average margin) misses true margin by 12.6; same 7 features |
-| Using only elo_diff as feature | 66.1% | -0.7% compared to using the 7 features |
-| Using only 1 season rather than 3 | 67.3% | +0.5% compared to using 3 seasons, about the same result |
-
-Rule of thumb: on 1,231 games, differences under about 1.5 points can be random noise. Do not over-read small gaps.
+| Elo with home bonus (+50) | 66.0% | K = 20 |
+| Logistic regression, 6 rolling features | 64.6% | Scaled |
+| Logistic regression + Elo difference (7 features) | 66.8% | Added elo_diff to the 6 rolling features |
+| Ridge regression, winner from the sign | 66.9% | |
+| Log loss (win probability) | 0.613 | Baseline: 0.690 |
+| Ridge regression (margin, MAE) | 11.05 points | Baseline (average margin): 12.61 points |
+| Using only elo_diff as feature | 66.1% | -0.7 points vs the 7 features, within noise (MAE 11.22) |
+| Training on 1 season instead of 3 | 67.3% | +0.6 points vs 3 seasons, within noise (MAE 11.09) |
 
 ## Rules I follow (to keep results honest)
 

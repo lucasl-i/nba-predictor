@@ -19,4 +19,6 @@ games = games.sort_values(by="game_date") #sort games in chronological order
 columns = ["game_date", "team_name", "opponent_team_name", "team_score", "opponent_team_score", "team_winner"]
 games = games[columns]
 
+print(box["game_date"].max())
+
 games.to_csv("data/games.csv", index=False)

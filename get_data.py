@@ -1,7 +1,7 @@
 from sportsdataverse.nba import load_nba_schedule, load_nba_team_boxscore
 import os
 
-seasons = [2022, 2023, 2024, 2025]
+seasons = [2022, 2023, 2024, 2025, 2026]
 
 os.makedirs("data", exist_ok=True)
 

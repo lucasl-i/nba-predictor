@@ -1,7 +1,7 @@
 import pandas as pd
 
 HOME_BONUS = 50         # taking into account home team advantage, add 50 to rating
-CUTOFF = "2024-10-01"
+CUTOFF = "2025-10-01"
 
 def expected_win(rating_a, rating_b):
         rating = 1 / (1 + 10 ** ((rating_b - rating_a) / 400))
@@ -60,8 +60,8 @@ games["elo_diff"] = games["home_elo"] - games["away_elo"]
 
 games.to_csv("data/games_elo.csv", index = False)
 
-# print("Before", CUTOFF, ":", total_before_cutoff, "matchs,", correct_before_cutoff / total_before_cutoff)
-# print("After", CUTOFF, ":", total_after_cutoff, "matchs,", correct_after_cutoff / total_after_cutoff)
+print("Before", CUTOFF, ":", total_before_cutoff, "matchs,", correct_before_cutoff / total_before_cutoff)
+print("After", CUTOFF, ":", total_after_cutoff, "matchs,", correct_after_cutoff / total_after_cutoff)
 
-# print(len(games), len(home_elo))        # both 4922
-# print(games[["game_date", "team_name", "home_elo", "away_elo"]].head()) #all 1500 since no games played yet
+print(len(games), len(home_elo))        # both 4922
+print(games[["game_date", "team_name", "home_elo", "away_elo"]].head()) #all 1500 since no games played yet

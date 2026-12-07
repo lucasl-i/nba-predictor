@@ -1,6 +1,6 @@
 import pandas as pd
 
-CUTOFF = "2024-10-01"
+CUTOFF = "2025-10-01"
 
 # Model has to beat the baseline created by always predicting the home team to win.
 games = pd.read_csv("data/games.csv")       # load the cleaned file
